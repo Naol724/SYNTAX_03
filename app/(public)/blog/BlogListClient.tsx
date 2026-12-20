@@ -65,18 +65,18 @@ export default function BlogListClient() {
   const totalPages = Math.max(1, Math.ceil(total / 9));
 
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-16 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-10"
         >
-          <span className="section-label">Our Blog</span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-foreground mt-3 mb-4">
-            Insights & <span className="gradient-text">Tutorials</span>
+          <span className="section-label">Blog</span>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground mt-2 mb-3">
+            Insights & tutorials
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base text-muted-foreground max-w-xl mx-auto">
             Thoughts, tutorials, and news from the Syntax team.
           </p>
         </motion.div>
@@ -103,7 +103,7 @@ export default function BlogListClient() {
               }}
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                 activeCategory === "all"
-                  ? "bg-blue-600 text-white"
+                  ? "bg-primary text-white"
                   : "bg-muted text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -119,7 +119,7 @@ export default function BlogListClient() {
                 }}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   activeCategory === cat
-                    ? "bg-blue-600 text-white"
+                    ? "bg-primary text-white"
                     : "bg-muted text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -142,7 +142,7 @@ export default function BlogListClient() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
               <Link key={post._id} href={`/blog/${post.slug}`} className="group">
-                <article className="h-full rounded-2xl border border-border bg-card overflow-hidden hover:shadow-lg transition-shadow">
+                <article className="h-full rounded-xl border border-border bg-card overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
                   <div className="relative h-44 bg-muted">
                     {post.featuredImage ? (
                       <Image
@@ -170,7 +170,7 @@ export default function BlogListClient() {
                         </span>
                       )}
                     </div>
-                    <h2 className="font-bold text-lg text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+                    <h2 className="font-semibold text-lg text-foreground group-hover:text-primary dark:group-hover:text-primary transition-colors line-clamp-2">
                       {post.title}
                     </h2>
                     {post.excerpt && (
