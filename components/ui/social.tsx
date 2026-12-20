@@ -62,7 +62,7 @@ const sizeClasses = {
 const variantClasses = {
   default: 'rounded-xl',
   minimal: 'rounded-full',
-  rounded: 'rounded-2xl',
+  rounded: 'rounded-xl',
 };
 
 export function SocialIcons({
