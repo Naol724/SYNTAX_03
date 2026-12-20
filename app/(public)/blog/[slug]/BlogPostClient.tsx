@@ -52,7 +52,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -94,7 +94,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
               <Eye className="w-3 h-3" /> {post.views || 0} views
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-foreground leading-tight mb-4">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-tight mb-4">
             {post.title}
           </h1>
           {post.excerpt && (
@@ -120,7 +120,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.1 }}
-            className="relative h-72 sm:h-96 rounded-2xl overflow-hidden mb-10"
+            className="relative h-64 sm:h-80 rounded-xl overflow-hidden mb-8"
           >
             <Image src={post.featuredImage} alt={post.title} fill className="object-cover" />
           </motion.div>
@@ -154,14 +154,14 @@ export default function BlogPostClient({ slug }: { slug: string }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25 }}
-          className="mt-12 p-8 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 border border-blue-100 dark:border-blue-900 text-center"
+          className="mt-10 p-6 rounded-xl border border-blue-100 dark:border-blue-900/50 bg-blue-50/60 dark:bg-blue-950/20 text-center"
         >
-          <h3 className="text-lg font-bold text-foreground mb-2">Have a project in mind?</h3>
+          <h3 className="text-base font-semibold text-foreground mb-1">Have a project in mind?</h3>
           <p className="text-sm text-muted-foreground mb-4">
             Let&apos;s work together to bring your ideas to life.
           </p>
           <Link href="/contact">
-            <Button className="bg-blue-600 hover:bg-blue-700 gap-2">Get in Touch</Button>
+            <Button size="sm" className="bg-primary hover:bg-primary-hover gap-2">Get in Touch</Button>
           </Link>
         </motion.div>
       </div>
