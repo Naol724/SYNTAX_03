@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Plus, Minus } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { cn } from './motion';
 
 interface FAQItem {
@@ -52,7 +52,7 @@ export function FAQ({ items = faqData, className = '', variant = 'default' }: FA
 
   const variants = {
     default: 'max-w-3xl mx-auto',
-    bordered: 'max-w-3xl mx-auto divide-y divide-gray-200 dark:divide-gray-700',
+    bordered: 'max-w-3xl mx-auto divide-y divide-border',
     card: 'grid md:grid-cols-2 gap-6',
   };
 
@@ -82,15 +82,15 @@ interface FAQItemProps {
 
 function FAQItem({ question, answer, isOpen, onClick, variant = 'default' }: FAQItemProps) {
   const variantClasses = {
-    default: 'bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700',
-    bordered: 'py-6 border-b border-gray-100 dark:border-gray-800 last:border-0',
-    card: 'bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700',
+    default: 'bg-card rounded-xl border border-border',
+    bordered: 'py-5 border-b border-border last:border-0',
+    card: 'bg-card rounded-xl border border-border',
   };
 
   const contentClasses = {
-    default: 'px-6 pb-6',
-    bordered: 'px-0 pb-6',
-    card: 'px-6 pb-6',
+    default: 'px-5 pb-5',
+    bordered: 'px-0 pb-5',
+    card: 'px-5 pb-5',
   };
 
   return (
@@ -103,26 +103,25 @@ function FAQItem({ question, answer, isOpen, onClick, variant = 'default' }: FAQ
       <motion.button
         onClick={onClick}
         className={cn(
-          'w-full flex items-center justify-between text-left p-6 focus:outline-none',
-          variant === 'bordered' && 'px-0 py-6'
+          'w-full flex items-center justify-between text-left px-5 py-4 focus:outline-none',
+          variant === 'bordered' && 'px-0 py-5'
         )}
-        whileHover={{ scale: 1.001 }}
         whileTap={{ scale: 0.99 }}
       >
-        <span className="font-semibold text-gray-900 dark:text-white pr-4">
+        <span className="font-medium text-[15px] text-foreground pr-4">
           {question}
         </span>
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2 }}
           className={cn(
-            'flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center',
+            'flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center',
             isOpen
-              ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
-              : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
+              ? 'bg-blue-100 dark:bg-blue-900/30 text-primary'
+              : 'bg-muted text-muted-foreground'
           )}
         >
-          <ChevronDown className="w-4 h-4" />
+          <ChevronDown className="w-3.5 h-3.5" />
         </motion.span>
       </motion.button>
 
@@ -135,7 +134,7 @@ function FAQItem({ question, answer, isOpen, onClick, variant = 'default' }: FAQ
             transition={{ duration: 0.3, ease: 'easeInOut' }}
             className={cn('overflow-hidden', contentClasses[variant])}
           >
-            <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed">
               {answer}
             </p>
           </motion.div>
@@ -145,25 +144,23 @@ function FAQItem({ question, answer, isOpen, onClick, variant = 'default' }: FAQ
   );
 }
 
-// Simple FAQ section for home page
+// Simple FAQ section used on public pages
 export function FAQSection() {
   return (
-    <section className="py-20 bg-gray-50/90 dark:bg-gray-900/90 backdrop-blur-sm">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 sm:py-20">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-10"
         >
-          <span className="section-label">
-            FAQ
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mb-4">
-            Frequently Asked Questions
+          <span className="section-label">FAQ</span>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+            Frequently asked questions
           </h2>
-          <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-            Find answers to common questions about our services, process, and pricing.
+          <p className="mt-3 text-sm sm:text-base text-muted-foreground">
+            Answers about our services, process, and pricing.
           </p>
         </motion.div>
 
