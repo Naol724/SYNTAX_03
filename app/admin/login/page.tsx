@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import { toast } from 'react-hot-toast';
 import { motion } from 'framer-motion';
-import { Mail, Lock, LogIn, Loader2, Eye, EyeOff, Code2 } from 'lucide-react';
+import { Mail, Lock, LogIn, Loader2, Eye, EyeOff } from 'lucide-react';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 import Link from 'next/link';
 
 export default function AdminLoginPage() {
@@ -68,9 +69,9 @@ export default function AdminLoginPage() {
               initial={{ scale: 0.8 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.15, type: 'spring', stiffness: 200 }}
-              className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 mb-4 shadow-xl shadow-blue-500/30"
+              className="mb-4 flex justify-center"
             >
-              <Code2 className="w-8 h-8 text-white" />
+              <BrandLogo size={64} />
             </motion.div>
             <h1 className="text-2xl font-black text-white tracking-tight">Admin Dashboard</h1>
             <p className="text-blue-300/80 text-sm mt-1">Syntax Software Solutions</p>
