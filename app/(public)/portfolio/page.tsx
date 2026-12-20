@@ -4,7 +4,8 @@ import { useEffect, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, Github, Loader2, Eye } from "lucide-react";
+import { ExternalLink, Github, Loader2, Eye, ImageIcon } from "lucide-react";
+import { RevealImage } from "@/components/ui/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import api from "@/lib/api";
@@ -53,15 +54,15 @@ export default function PortfolioPage() {
   useEffect(() => { load(); }, [load]);
 
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-16 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
           <span className="section-label">Our Work</span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-foreground mt-3 mb-4">
-            Featured <span className="gradient-text">Projects</span>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground mt-2 mb-3">
+            Featured Projects
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto">
             A showcase of the solutions we've built for our clients across industries.
           </p>
         </motion.div>
@@ -70,7 +71,7 @@ export default function PortfolioPage() {
         {types.length > 0 && (
           <div className="flex flex-wrap justify-center gap-2 mb-10">
             {["all", ...types].map((t) => (
-              <button key={t} onClick={() => { setActiveType(t); setPage(1); }} className={`px-4 py-1.5 rounded-full text-sm font-medium capitalize transition-all ${activeType === t ? "bg-blue-600 text-white shadow-md shadow-blue-500/30" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
+              <button key={t} onClick={() => { setActiveType(t); setPage(1); }} className={`px-4 py-1.5 rounded-full text-sm font-medium capitalize transition-all ${activeType === t ? "bg-primary text-white shadow-md shadow-blue-500/30" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
                 {t === "all" ? "All Projects" : t.replace("-", " ")}
               </button>
             ))}
@@ -79,32 +80,32 @@ export default function PortfolioPage() {
 
         {/* Grid */}
         {loading ? (
-          <div className="flex items-center justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-blue-500" /></div>
+          <div className="flex items-center justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
         ) : projects.length === 0 ? (
           <div className="text-center py-20 text-muted-foreground">No projects found</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((p, i) => (
               <motion.div key={p.portfolio_id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
-                className="group rounded-2xl border border-border bg-card overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+                className="group rounded-xl border border-border bg-card overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
                 onClick={() => setSelected(p)}
               >
-                <div className="relative h-52 bg-muted overflow-hidden">
+                <RevealImage className="relative h-44 bg-muted overflow-hidden" delay={i * 0.05}>
                   {p.image_url ? (
                     <Image src={p.image_url} alt={p.project_name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-950 dark:to-indigo-950 flex items-center justify-center">
-                      <span className="text-5xl">🖼️</span>
+                    <div className="w-full h-full bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950 dark:to-indigo-950 flex items-center justify-center">
+                      <ImageIcon className="w-8 h-8 text-primary/40" />
                     </div>
                   )}
-                  {p.is_featured && <div className="absolute top-3 left-3"><Badge className="bg-blue-600 text-white text-[10px]">Featured</Badge></div>}
+                  {p.is_featured && <div className="absolute top-3 left-3"><Badge className="bg-primary text-white text-[10px]">Featured</Badge></div>}
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                     <div className="text-white text-sm font-medium flex items-center gap-1.5"><Eye className="w-4 h-4" /> View Details</div>
                   </div>
-                </div>
+                </RevealImage>
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="font-bold text-foreground leading-snug">{p.project_name}</h3>
+                    <h3 className="font-semibold text-foreground leading-snug">{p.project_name}</h3>
                     <Badge variant="outline" className="text-[10px] capitalize flex-shrink-0">{p.portfolio_type}</Badge>
                   </div>
                   <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{p.short_description ?? p.description}</p>
@@ -133,14 +134,14 @@ export default function PortfolioPage() {
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setSelected(null)}>
           <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} onClick={(e) => e.stopPropagation()}
-            className="bg-card border border-border rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-2xl"
+            className="bg-card border border-border rounded-xl max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-xl"
           >
             {selected.image_url && (
-              <div className="relative h-56 bg-muted"><Image src={selected.image_url} alt={selected.project_name} fill className="object-cover rounded-t-2xl" /></div>
+              <div className="relative h-52 bg-muted"><Image src={selected.image_url} alt={selected.project_name} fill className="object-cover rounded-t-xl" /></div>
             )}
             <div className="p-6 space-y-4">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-xl font-bold text-foreground">{selected.project_name}</h2>
+                <h2 className="text-xl font-semibold text-foreground">{selected.project_name}</h2>
                 <Badge variant="outline" className="capitalize flex-shrink-0">{selected.portfolio_type}</Badge>
               </div>
               {selected.client_name && <p className="text-sm text-muted-foreground">Client: <span className="font-medium text-foreground">{selected.client_name}</span></p>}
@@ -151,7 +152,7 @@ export default function PortfolioPage() {
               <div className="flex items-center gap-3 pt-2">
                 {selected.project_link && (
                   <a href={selected.project_link} target="_blank" rel="noreferrer">
-                    <Button size="sm" className="gap-1.5 bg-blue-600 hover:bg-blue-700"><ExternalLink className="w-3.5 h-3.5" /> Live Demo</Button>
+                    <Button size="sm" className="gap-1.5 bg-primary hover:bg-primary-hover"><ExternalLink className="w-3.5 h-3.5" /> Live Demo</Button>
                   </a>
                 )}
                 {selected.github_link && (
