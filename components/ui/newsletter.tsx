@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { motion } from 'framer-motion';
-import { Send, CheckCircle, AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
+import { ArrowRight, Loader2, CheckCircle2 } from 'lucide-react';
 import { cn } from './motion';
 
 const newsletterSchema = z.object({
@@ -26,9 +26,9 @@ interface NewsletterProps {
 export function Newsletter({
   className = '',
   variant = 'default',
-  title = 'Stay Updated',
-  description = 'Subscribe to our newsletter for the latest tech insights and company updates.',
-  placeholder = 'Enter your email',
+  title = 'Stay updated',
+  description = 'Get the latest tech insights and company news in your inbox.',
+  placeholder = 'you@email.com',
 }: NewsletterProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -44,220 +44,82 @@ export function Newsletter({
   });
 
   const onSubmit = async (data: NewsletterForm) => {
+    setError(null);
     try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error || 'Something went wrong. Please try again.');
+        return;
+      }
       setIsSubmitted(true);
       reset();
-      setError(null);
-    } catch (err) {
+    } catch {
       setError('Something went wrong. Please try again.');
     }
   };
 
-  const variants = {
-    default: 'bg-gray-50 dark:bg-gray-900 rounded-3xl',
-    minimal: '',
-    featured: 'bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl text-white',
-  };
-
-  if (variant === 'minimal') {
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className={cn('max-w-md', className)}
-      >
-        <form onSubmit={handleSubmit(onSubmit)} className="relative">
-          <div className="flex items-center">
-            <div className="relative flex-1">
-              <input
-                {...register('email')}
-                type="email"
-                placeholder={placeholder}
-                className="w-full px-5 py-3 pr-12 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-              />
-              {errors.email && (
-                <p className="absolute -bottom-6 left-0 text-xs text-red-500">
-                  {errors.email.message}
-                </p>
-              )}
-            </div>
-            <motion.button
-              type="submit"
-              disabled={isSubmitting}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.95 }}
-              className="ml-3 px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-            >
-              {isSubmitting ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <>
-                  <Send className="w-4 h-4" />
-                  Subscribe
-                </>
-              )}
-            </motion.button>
-          </div>
-        </form>
-      </motion.div>
-    );
-  }
+  const featured = variant === 'featured';
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className={cn(variants[variant], 'p-8 sm:p-10', className)}
+      className={cn(
+        featured && 'rounded-xl bg-blue-700 px-6 py-10 sm:px-10 text-white',
+        className
+      )}
     >
       {isSubmitted ? (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-center py-8"
-        >
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
-            <CheckCircle className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-          </div>
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-            Thanks for subscribing!
-          </h3>
-          <p className="text-gray-500 dark:text-gray-400 mb-6">
-            You'll receive our latest updates in your inbox.
+        <div className="flex items-center gap-3">
+          <CheckCircle2 className={cn('w-5 h-5 flex-shrink-0', featured ? 'text-blue-200' : 'text-emerald-500')} />
+          <p className={cn('text-sm', featured ? 'text-blue-100' : 'text-gray-600 dark:text-gray-400')}>
+            Thanks for subscribing — you&apos;ll hear from us soon.
           </p>
-          <button
-            onClick={() => setIsSubmitted(false)}
-            className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
-          >
-            Subscribe another email
-          </button>
-        </motion.div>
+        </div>
       ) : (
-        <div className="max-w-2xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className={cn(
-              'inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-4',
-              variant === 'featured'
-                ? 'bg-white/20 text-white'
-                : 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
-            )}>
-              NEWSLETTER
-            </span>
-          </motion.div>
-
-          <motion.h3
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className={cn(
-              'text-2xl sm:text-3xl font-black mb-3',
-              variant === 'featured' ? 'text-white' : 'text-gray-900 dark:text-white'
-            )}
-          >
+        <div className="max-w-xl">
+          <h3 className={cn('text-lg font-semibold', featured ? 'text-white' : 'text-gray-900 dark:text-white')}>
             {title}
-          </motion.h3>
-
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className={cn(
-              'mb-8 max-w-lg mx-auto',
-              variant === 'featured'
-                ? 'text-blue-100'
-                : 'text-gray-500 dark:text-gray-400'
-            )}
-          >
+          </h3>
+          <p className={cn('mt-1.5 text-sm', featured ? 'text-blue-100/90' : 'text-gray-500 dark:text-gray-400')}>
             {description}
-          </motion.p>
-
-          <motion.form
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            onSubmit={handleSubmit(onSubmit)}
-            className="max-w-md mx-auto"
-          >
-            <div className="flex flex-col sm:flex-row gap-3">
-              <div className="flex-1">
-                <input
-                  {...register('email')}
-                  type="email"
-                  placeholder="your@email.com"
-                  className={cn(
-                    'w-full px-5 py-3.5 rounded-xl border transition-all focus:outline-none focus:ring-2 focus:ring-offset-2',
-                    variant === 'featured'
-                      ? 'bg-white/10 border-white/20 text-white placeholder:text-white/60 focus:ring-white/20 focus:border-white/30'
-                      : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-blue-500 focus:border-blue-500'
-                  )}
-                />
-                {errors.email && (
-                  <p className="absolute -bottom-6 left-0 text-xs text-red-400 mt-1">
-                    {errors.email.message}
-                  </p>
-                )}
-              </div>
-
-              <motion.button
-                type="submit"
-                disabled={isSubmitting}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className={cn(
-                  'px-8 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all',
-                  variant === 'featured'
-                    ? 'bg-white text-blue-700 hover:bg-blue-50'
-                    : 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/25'
-                )}
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Subscribing...
-                  </>
-                ) : (
-                  <>
-                    Subscribe
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </motion.button>
-            </div>
-
-            {error && (
-              <motion.p
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-4 text-sm text-red-400 flex items-center justify-center gap-2"
-              >
-                <AlertCircle className="w-4 h-4" />
-                {error}
-              </motion.p>
-            )}
-          </motion.form>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
-            className={cn(
-              'mt-6 text-xs',
-              variant === 'featured' ? 'text-blue-200' : 'text-gray-400'
-            )}
-          >
-            No spam, unsubscribe anytime. Read our Privacy Policy.
-          </motion.p>
+          </p>
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-4 flex flex-col sm:flex-row gap-2.5">
+            <input
+              {...register('email')}
+              type="email"
+              placeholder={placeholder}
+              className={cn(
+                'flex-1 px-4 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2',
+                featured
+                  ? 'bg-white/10 border-white/25 text-white placeholder:text-white/50 focus:ring-white/30'
+                  : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-blue-500/40 focus:border-blue-500'
+              )}
+            />
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className={cn(
+                'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-60',
+                featured
+                  ? 'bg-white text-blue-800 hover:bg-blue-50'
+                  : 'bg-blue-600 text-white hover:bg-blue-700'
+              )}
+            >
+              {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Subscribe <ArrowRight className="w-4 h-4" /></>}
+            </button>
+          </form>
+          {(errors.email || error) && (
+            <p className={cn('mt-2 text-xs', featured ? 'text-red-200' : 'text-red-500')}>
+              {errors.email?.message || error}
+            </p>
+          )}
         </div>
       )}
     </motion.div>
