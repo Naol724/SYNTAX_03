@@ -96,12 +96,12 @@ interface StatItemProps {
 
 /** Brand-consistent themes — blue / indigo / slate only */
 const colorThemes = {
-  blue: { bg: 'bg-blue-100 dark:bg-blue-900/30', text: 'text-blue-600 dark:text-blue-400' },
+  blue: { bg: 'bg-blue-100 dark:bg-blue-900/30', text: 'text-primary' },
   indigo: { bg: 'bg-indigo-100 dark:bg-indigo-900/30', text: 'text-indigo-600 dark:text-indigo-400' },
-  green: { bg: 'bg-blue-100 dark:bg-blue-900/30', text: 'text-blue-600 dark:text-blue-400' },
+  green: { bg: 'bg-blue-100 dark:bg-blue-900/30', text: 'text-primary' },
   purple: { bg: 'bg-indigo-100 dark:bg-indigo-900/30', text: 'text-indigo-600 dark:text-indigo-400' },
   orange: { bg: 'bg-slate-100 dark:bg-slate-800', text: 'text-slate-700 dark:text-slate-300' },
-  red: { bg: 'bg-blue-50 dark:bg-blue-950/40', text: 'text-blue-700 dark:text-blue-300' },
+  red: { bg: 'bg-blue-50 dark:bg-blue-950/40', text: 'text-primary' },
 };
 
 export function StatItem({
@@ -121,19 +121,19 @@ export function StatItem({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className="text-center p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+      className="text-center rounded-lg border border-border bg-card p-4"
     >
-      <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${theme.bg} ${theme.text} mb-4`}>
+      <div className={`inline-flex items-center justify-center w-8 h-8 rounded-md ${theme.bg} ${theme.text} mb-2.5`}>
         {icon}
       </div>
-      <div className="text-4xl sm:text-5xl font-black text-gray-900 dark:text-white mb-2">
+      <div className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
         {typeof value === 'number' ? (
           <AnimatedCounter value={value} duration={duration} suffix={suffix} prefix={prefix} />
         ) : (
           <span>{prefix}{value}{suffix}</span>
         )}
       </div>
-      <div className="text-sm text-gray-500 dark:text-gray-400 font-medium">{label}</div>
+      <div className="mt-1 text-xs text-muted-foreground">{label}</div>
     </motion.div>
   );
 }
@@ -161,7 +161,7 @@ export function StatsGrid({ stats, columns = 4 }: StatsGridProps) {
   };
 
   return (
-    <div className={`grid ${columnClasses[columns]} gap-6`}>
+    <div className={`grid ${columnClasses[columns]} gap-4`}>
       {stats.map((stat, index) => (
         <motion.div
           key={stat.label}
