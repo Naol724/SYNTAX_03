@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronRight, Phone, Mail } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from './motion';
 
@@ -29,7 +29,7 @@ export function CTA({
   className = '',
 }: CTAProps) {
   const variants = {
-    default: 'bg-gray-50 dark:bg-gray-900',
+    default: 'bg-muted',
     gradient: 'bg-gradient-to-r from-blue-600 to-indigo-700 text-white',
     dark: 'bg-gray-900 dark:bg-gray-950 text-white',
     minimal: 'bg-transparent',
@@ -45,9 +45,9 @@ export function CTA({
           className="text-center"
         >
           <h2 className={cn(
-            'text-3xl sm:text-4xl font-black mb-4',
+            'text-2xl sm:text-3xl font-semibold tracking-tight mb-4',
             variant === 'default' || variant === 'minimal'
-              ? 'text-gray-900 dark:text-white'
+              ? 'text-foreground'
               : 'text-white'
           )}>
             {title}
@@ -57,7 +57,7 @@ export function CTA({
             <p className={cn(
               'mb-8 text-lg max-w-2xl mx-auto',
               variant === 'default' || variant === 'minimal'
-                ? 'text-gray-500 dark:text-gray-400'
+                ? 'text-muted-foreground'
                 : 'text-blue-100'
             )}>
               {description}
@@ -75,10 +75,10 @@ export function CTA({
                   className={cn(
                     'inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-sm transition-all',
                     variant === 'gradient'
-                      ? 'bg-white text-blue-700 hover:bg-blue-50 shadow-lg'
+                      ? 'bg-card text-primary hover:bg-muted shadow-lg'
                       : variant === 'dark'
-                      ? 'bg-blue-600 text-white hover:bg-blue-700'
-                      : 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/25'
+                      ? 'bg-primary text-white hover:bg-primary-hover'
+                      : 'bg-primary text-white hover:bg-primary-hover shadow-lg shadow-blue-500/25'
                   )}
                 >
                   {primaryButton.text}
@@ -95,7 +95,7 @@ export function CTA({
                     'inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm transition-all',
                     variant === 'gradient' || variant === 'dark'
                       ? 'bg-white/10 text-white hover:bg-white/20 border border-white/20'
-                      : 'text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                      : 'text-muted-foreground hover:text-foreground dark:hover:text-white'
                   )}
                 >
                   {secondaryButton.text}
@@ -109,73 +109,39 @@ export function CTA({
   );
 }
 
-// Contact CTA — professional brand block that fits light & dark mode
+// Contact CTA — compact brand band
 export function ContactCTA() {
   return (
-    <section className="relative py-12 sm:py-16 md:py-20 overflow-hidden border-t border-blue-700/20 bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 text-white">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-20"
-      >
-        <div className="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-white blur-3xl" />
-        <div className="absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-indigo-300 blur-3xl" />
-      </div>
-
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section className="border-t border-blue-800/30 bg-primary-hover text-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          className="flex flex-col md:flex-row md:items-center md:justify-between gap-6"
         >
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-3 sm:mb-5 tracking-tight">
-            Ready to Start Your Project?
-          </h2>
-          <p className="text-blue-100 text-sm sm:text-base md:text-lg mb-6 sm:mb-8 md:mb-10 max-w-2xl mx-auto px-2 leading-relaxed">
-            Let&apos;s build something great together. Contact us today and we&apos;ll respond within 24 hours.
-          </p>
-
-          <div className="grid grid-cols-2 gap-2 sm:gap-4 max-w-md sm:max-w-none mx-auto mb-6 sm:mb-8 md:mb-10">
-            <motion.a
-              href="tel:+251945455141"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              className="flex items-center justify-center gap-2 px-3 py-2.5 sm:px-5 sm:py-3 rounded-lg sm:rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition-colors text-xs sm:text-sm"
-            >
-              <Phone className="w-4 h-4 flex-shrink-0" />
-              <span className="font-medium truncate">+251 945 455 141</span>
-            </motion.a>
-
-            <motion.a
-              href="mailto:syntaxsoftwaresolution@gmail.com"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              className="flex items-center justify-center gap-2 px-3 py-2.5 sm:px-5 sm:py-3 rounded-lg sm:rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition-colors text-xs sm:text-sm"
-            >
-              <Mail className="w-4 h-4 flex-shrink-0" />
-              <span className="font-medium">Email Us</span>
-            </motion.a>
+          <div>
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight">
+              Ready to start your project?
+            </h2>
+            <p className="mt-2 text-sm text-blue-100/90 max-w-md">
+              Tell us what you&apos;re building — we&apos;ll reply within 24 hours.
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:gap-4 max-w-md sm:max-w-none mx-auto">
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full px-4 py-2.5 sm:px-8 sm:py-3.5 rounded-lg sm:rounded-xl bg-white text-blue-800 font-semibold text-xs sm:text-sm hover:bg-blue-50 shadow-lg transition-all"
-              >
-                Get in Touch
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              </Link>
-            </motion.div>
-
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-lg sm:rounded-xl border border-white/35 bg-white/10 text-white font-semibold text-xs sm:text-sm hover:bg-white/20 transition-all"
-              >
-                View Services
-                <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              </Link>
-            </motion.div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-card text-primary text-sm font-medium hover:bg-muted transition-colors"
+            >
+              Get in touch <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href="tel:+251945455141"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/30 text-sm font-medium text-white hover:bg-white/10 transition-colors"
+            >
+              <Phone className="w-4 h-4" /> +251 945 455 141
+            </a>
           </div>
         </motion.div>
       </div>
