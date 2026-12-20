@@ -134,7 +134,7 @@ export default function ChatWidget() {
     <>
       {/* ── Floating toggle button ───────────────────────── */}
       <motion.button
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/30 flex items-center justify-center hover:shadow-xl hover:shadow-blue-500/40 transition-shadow"
+        className="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-xl bg-blue-600 text-white shadow-md hover:bg-blue-700 transition-colors flex items-center justify-center"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setOpen((o) => !o)}
@@ -167,10 +167,10 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0,  scale: 1    }}
             exit={{   opacity: 0, y: 20,  scale: 0.95 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="fixed bottom-24 right-6 z-50 w-[360px] h-[520px] flex flex-col rounded-2xl shadow-2xl shadow-black/30 overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+            className="fixed bottom-20 right-5 z-50 w-[340px] max-w-[calc(100vw-2.5rem)] h-[500px] max-h-[calc(100vh-6rem)] flex flex-col rounded-xl shadow-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
           >
             {/* Header */}
-            <div className="flex items-center gap-3 px-4 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 flex-shrink-0">
+            <div className="flex items-center gap-2.5 px-4 py-3 bg-blue-600 flex-shrink-0">
               <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
                 <Bot className="w-4 h-4 text-white" />
               </div>
@@ -194,10 +194,10 @@ export default function ChatWidget() {
               {isEmpty && (
                 <div className="space-y-3">
                   <div className="flex gap-2.5">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <Bot className="w-3.5 h-3.5 text-white" />
                     </div>
-                    <div className="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5 max-w-[85%]">
+                    <div className="bg-slate-100 dark:bg-slate-800 rounded-lg px-3.5 py-2.5 max-w-[85%]">
                       <p className="text-sm text-gray-800 dark:text-gray-200">
                         Hi! 👋 I'm the Syntax AI assistant. How can I help you today?
                       </p>
@@ -242,7 +242,7 @@ export default function ChatWidget() {
                     className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
                       msg.role === "user"
                         ? "bg-blue-600"
-                        : "bg-gradient-to-br from-blue-500 to-indigo-500"
+                        : "bg-blue-500"
                     }`}
                   >
                     {msg.role === "user"
@@ -251,7 +251,7 @@ export default function ChatWidget() {
                     }
                   </div>
                   <div
-                    className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed max-w-[85%] ${
+                    className={`rounded-lg px-3.5 py-2.5 text-sm leading-relaxed max-w-[85%] ${
                       msg.role === "user"
                         ? "bg-blue-600 text-white rounded-tr-sm"
                         : "bg-slate-100 dark:bg-slate-800 text-gray-800 dark:text-gray-200 rounded-tl-sm"
@@ -265,10 +265,10 @@ export default function ChatWidget() {
               {/* Typing indicator */}
               {loading && (
                 <div className="flex gap-2.5">
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center flex-shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0">
                     <Bot className="w-3.5 h-3.5 text-white" />
                   </div>
-                  <div className="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5">
+                  <div className="bg-slate-100 dark:bg-slate-800 rounded-lg px-4 py-3 flex items-center gap-1.5">
                     {[0, 1, 2].map((i) => (
                       <div
                         key={i}
