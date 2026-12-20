@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Layers, Filter, Grid, Loader2 } from "lucide-react";
-import { PageTransition } from "@/components/ui/motion";
+import Image from "next/image";
+import { ExternalLink, Layers, Globe, Gamepad2, Building2, Bot, Loader2 } from "lucide-react";
+import { SectionHeader } from "@/components/ui/section-header";
 import { ContactCTA } from "@/components/ui/cta";
 import { usePublicList } from "@/lib/use-public-content";
 
@@ -23,28 +24,13 @@ type ApiProject = {
   order?: number;
 };
 
-const colorKeys = ["blue", "indigo", "slate", "cyan", "purple", "green", "orange", "pink", "red", "yellow"] as const;
-
-const colorMap: Record<string, { badge: string; tech: string }> = {
-  red: { badge: "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300", tech: "bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300" },
-  green: { badge: "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300", tech: "bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300" },
-  indigo: { badge: "bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300", tech: "bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300" },
-  slate: { badge: "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300", tech: "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300" },
-  orange: { badge: "bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300", tech: "bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300" },
-  yellow: { badge: "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300", tech: "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300" },
-  purple: { badge: "bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300", tech: "bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300" },
-  pink: { badge: "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300", tech: "bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300" },
-  cyan: { badge: "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300", tech: "bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300" },
-  blue: { badge: "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300", tech: "bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300" },
-};
-
-const emojiByCategory: Record<string, string> = {
-  Healthcare: "🏥",
-  Corporate: "🏢",
-  "E-Commerce": "🛒",
-  EdTech: "📚",
-  Gaming: "🎮",
-  "Chatbot / Trading": "🤖",
+const CATEGORY_ICONS: Record<string, typeof Globe> = {
+  Healthcare: Globe,
+  Corporate: Building2,
+  "E-Commerce": Globe,
+  EdTech: Layers,
+  Gaming: Gamepad2,
+  "Chatbot / Trading": Bot,
 };
 
 function hostLabel(url?: string) {
@@ -70,165 +56,141 @@ export default function Projects() {
 
   const mapped = useMemo(
     () =>
-      projects.map((p, i) => {
-        const href = p.projectUrl || "#";
-        return {
-          id: p._id,
-          name: p.title,
-          category: p.category || "General",
-          url: hostLabel(p.projectUrl) || "Internal",
-          href,
-          desc: p.description,
-          tech: p.technologies || [],
-          emoji: emojiByCategory[p.category] || "💻",
-          color: colorKeys[i % colorKeys.length],
-          status: href !== "#" ? "Live" : "Internal",
-        };
-      }),
+      projects.map((p) => ({
+        id: p._id,
+        name: p.title,
+        category: p.category || "General",
+        desc: p.description,
+        tech: p.technologies || [],
+        thumbnail: p.thumbnail,
+        icon: CATEGORY_ICONS[p.category] || Layers,
+        href: p.projectUrl || "#",
+        url: hostLabel(p.projectUrl) || "",
+      })),
     [projects]
   );
 
-  const filtered =
-    active === "All" ? mapped : mapped.filter((p) => p.category === active);
+  const filtered = active === "All" ? mapped : mapped.filter((p) => p.category === active);
 
   return (
-    <PageTransition>
-      <section className="relative bg-gradient-to-br from-gray-900 via-blue-950 to-indigo-950 text-white py-32 overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute left-1/4 top-1/4 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl" />
-          <div className="absolute right-0 bottom-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl" />
+    <>
+      {/* ─── Hero ─────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-blue-950 via-blue-900 to-gray-950" />
+          <div className="absolute inset-0 dot-grid opacity-40 [mask-image:radial-gradient(ellipse_70%_80%_at_50%_100%,black,transparent)]" />
+          <div className="absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl" />
         </div>
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
-          }}
-        />
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-5 py-2 mb-8 border border-white/10">
-              <Layers className="w-4 h-4 text-blue-300" />
-              <span className="text-sm font-medium">
-                {loading ? "Loading…" : `${mapped.length}+ Projects Delivered`}
-              </span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6">Our Projects</h1>
-            <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Real products, real clients — across healthcare, e-commerce, gaming, enterprise, and more. All live and running.
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white/90">
+              {loading ? "Loading…" : `${mapped.length} projects delivered`}
+            </span>
+            <h1 className="mt-6 text-4xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.1]">
+              Our work
+            </h1>
+            <p className="mt-5 text-base sm:text-lg text-blue-100/80 leading-relaxed max-w-xl">
+              Real products for real clients — across healthcare, e-commerce,
+              enterprise, and gaming.
             </p>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-6 bg-white dark:bg-gray-950 border-b border-gray-100 dark:border-gray-800 sticky top-16 z-40">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 mr-2">
-              <Filter className="w-4 h-4" />
-              <span className="text-sm font-medium">Filter:</span>
-            </div>
+      {/* ─── Filter + grid ────────────────────────────────────── */}
+      <section className="py-10 sm:py-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2 mb-8">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActive(cat)}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   active === cat
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-500/25"
-                    : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
+                    ? "bg-primary text-white"
+                    : "bg-muted text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {cat}
               </button>
             ))}
+            <span className="ml-auto text-xs text-muted-foreground">
+              {filtered.length} project{filtered.length !== 1 ? "s" : ""}
+            </span>
           </div>
-          <div className="text-center mt-3 text-sm text-gray-400">
-            Showing{" "}
-            <span className="font-bold text-gray-700 dark:text-gray-300">
-              {filtered.length}
-            </span>{" "}
-            project{filtered.length !== 1 ? "s" : ""}
-            {active !== "All" && (
-              <>
-                {" "}
-                in <span className="text-blue-600 dark:text-blue-400 font-bold">{active}</span>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
 
-      <section className="py-16 bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-sm flex-1">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {loading ? (
-            <div className="flex justify-center py-24">
-              <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+            <div className="flex justify-center py-20">
+              <Loader2 className="w-6 h-6 animate-spin text-primary" />
             </div>
           ) : filtered.length === 0 ? (
-            <p className="text-center text-gray-500 py-24">No projects published yet.</p>
+            <p className="text-center text-sm text-muted-foreground py-16">No projects published yet.</p>
           ) : (
-            <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               <AnimatePresence mode="popLayout">
-                {filtered.map((project, i) => {
-                  const c = colorMap[project.color] || colorMap.blue;
+                {filtered.map((project) => {
+                  const Icon = project.icon;
                   return (
                     <motion.div
                       layout
                       key={project.id}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      transition={{ duration: 0.3, delay: i * 0.03 }}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.97 }}
+                      transition={{ duration: 0.25 }}
                     >
-                      <div className="group flex flex-col h-full p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-                        <div className="flex items-start justify-between mb-4">
-                          <span className="text-4xl">{project.emoji}</span>
-                          <span className={`text-xs font-bold px-2.5 py-1 rounded-xl ${c.badge}`}>
-                            {project.category}
-                          </span>
-                        </div>
-                        <h3 className="font-black text-gray-900 dark:text-white text-xl mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                          {project.name}
-                        </h3>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4 flex-1">
-                          {project.desc}
-                        </p>
-                        <div className="flex flex-wrap gap-1.5 mb-4">
-                          {project.tech.slice(0, 4).map((t) => (
-                            <span key={t} className={`text-xs font-semibold px-2.5 py-1 rounded-lg ${c.tech}`}>
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={`w-2 h-2 rounded-full ${
-                                project.status === "Live" ? "bg-blue-500" : "bg-slate-400"
-                              }`}
+                      <div className="group flex flex-col h-full rounded-xl border border-border bg-card overflow-hidden hover:border-primary hover:shadow-md transition-all duration-300">
+                        <div className="relative h-36 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/30 flex items-center justify-center overflow-hidden">
+                          {project.thumbnail ? (
+                            <Image
+                              src={project.thumbnail}
+                              alt={project.name}
+                              fill
+                              className="object-cover"
                             />
-                            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                              {project.status}
+                          ) : (
+                            <Icon className="w-9 h-9 text-primary opacity-60" />
+                          )}
+                        </div>
+                        <div className="flex flex-col flex-1 p-5">
+                          <div className="flex items-start justify-between gap-3">
+                            <h3 className="font-semibold text-foreground text-[15px] leading-snug group-hover:text-primary dark:group-hover:text-primary transition-colors">
+                              {project.name}
+                            </h3>
+                            <span className="text-[11px] font-medium text-muted-foreground bg-muted rounded-full px-2.5 py-0.5 flex-shrink-0">
+                              {project.category}
                             </span>
                           </div>
-                          {project.href !== "#" ? (
-                            <a
-                              href={project.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400"
-                            >
-                              <span>{project.url}</span>
-                              <ExternalLink className="w-3.5 h-3.5" />
-                            </a>
-                          ) : (
-                            <span className="text-sm text-gray-400 italic flex items-center gap-1">
-                              <Grid className="w-3.5 h-3.5" />
-                              Internal Project
-                            </span>
+                          <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1 line-clamp-3">
+                            {project.desc}
+                          </p>
+                          {project.tech.length > 0 && (
+                            <div className="mt-3 flex flex-wrap gap-1.5">
+                              {project.tech.slice(0, 4).map((t) => (
+                                <span
+                                  key={t}
+                                  className="text-[11px] font-medium text-muted-foreground bg-muted/60 rounded-md px-2 py-0.5"
+                                >
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
                           )}
+                          <div className="mt-4 pt-4 border-t border-border flex items-center justify-between">
+                            {project.href !== "#" ? (
+                              <a
+                                href={project.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:gap-2.5 transition-all"
+                              >
+                                {project.url || "Visit"} <ExternalLink className="w-3.5 h-3.5" />
+                              </a>
+                            ) : (
+                              <span className="text-xs text-muted-foreground">Internal project</span>
+                            )}
+                            <span className={`h-1.5 w-1.5 rounded-full ${project.href !== "#" ? "bg-emerald-500" : "bg-gray-300 dark:bg-gray-600"}`} />
+                          </div>
                         </div>
                       </div>
                     </motion.div>
@@ -241,6 +203,6 @@ export default function Projects() {
       </section>
 
       <ContactCTA />
-    </PageTransition>
+    </>
   );
 }
