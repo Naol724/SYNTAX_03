@@ -6,7 +6,7 @@ import {
   ArrowRight, ArrowUpRight, Globe, Gamepad2, Building2, Bot,
   CheckCircle2, Star, Zap, Shield, Users, Layers, Compass,
 } from "lucide-react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import { AnimatedCounter } from "@/components/ui/counter";
 import { TestimonialCarousel } from "@/components/ui/testimonials";
 import { FAQSection } from "@/components/ui/faq";
@@ -48,10 +48,6 @@ const CATEGORY_ICONS: Record<string, typeof Globe> = {
 const VP = { once: true, margin: "-60px" } as const;
 
 export default function Home() {
-  const { scrollY } = useScroll();
-  const heroY = useTransform(scrollY, [0, 700], [0, 140]);
-  const heroParallax = useSpring(heroY, { stiffness: 80, damping: 24 });
-
   const { items: portfolioItems } = usePublicList<{
     _id: string;
     title: string;
@@ -72,17 +68,17 @@ export default function Home() {
     <>
       {/* ─── Hero ─────────────────────────────────────────────── */}
       <section className="relative overflow-hidden">
-        {/* Full-bleed background image with load zoom + scroll parallax */}
-        <motion.div style={{ y: heroParallax }} className="absolute -inset-y-[20%] inset-x-0 -z-10">
+        {/* Full-bleed background image — fixed position, subtle load zoom */}
+        <div className="absolute inset-0 -z-10">
           <motion.div
-            initial={{ scale: 1.12 }}
+            initial={{ scale: 1.08 }}
             animate={{ scale: 1 }}
-            transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: "url(/images/hero-workspace.jpg)", filter: "brightness(0.55) saturate(1.08) contrast(1.03)" }}
+            style={{ backgroundImage: "url(/images/hero-workspace.jpg)", filter: "brightness(0.68) saturate(1.1) contrast(1.02)" }}
           />
-        </motion.div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950/70 via-gray-950/55 to-white dark:to-gray-950" />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950/60 via-gray-950/45 to-white dark:to-gray-950" />
 
         <div className="container-page flex min-h-[calc(100svh-3.5rem)] flex-col justify-center py-16 sm:py-20">
           <div className="max-w-3xl">
