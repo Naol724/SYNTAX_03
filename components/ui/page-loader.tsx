@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 
 export function PageLoader() {
   const [isLoading, setIsLoading] = useState(false);
@@ -30,8 +31,7 @@ export function PageLoader() {
           transition={{ duration: 0.08 }}
           className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none"
         >
-          {/* CSS animate-spin — no JS per frame */}
-          <div className="w-8 h-8 rounded-full border-2 border-blue-200 dark:border-blue-900 border-t-blue-600 dark:border-t-blue-400 animate-spin" />
+          <BrandLogo size={40} className="animate-pulse" />
         </motion.div>
       )}
     </AnimatePresence>
