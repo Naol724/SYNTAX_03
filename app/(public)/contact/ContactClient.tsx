@@ -59,16 +59,16 @@ export default function ContactPageClient() {
   };
 
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-16 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-14">
-          <span className="section-label">Contact Us</span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-foreground mt-3 mb-4">
-            Let's Build Something <span className="gradient-text">Great Together</span>
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
+          <span className="section-label">Contact</span>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground mt-2 mb-3">
+            Let&apos;s build something great
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Have a project in mind? We'd love to hear about it. Send us a message and we'll get back to you within 24 hours.
+          <p className="text-base text-muted-foreground max-w-xl mx-auto">
+            Tell us about your project — we&apos;ll get back to you within 24 hours.
           </p>
         </motion.div>
 
@@ -76,7 +76,7 @@ export default function ContactPageClient() {
           {/* Contact Info */}
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="lg:col-span-2 space-y-6">
             <div>
-              <h2 className="text-xl font-bold text-foreground mb-4">Get in Touch</h2>
+              <h2 className="text-lg font-semibold text-foreground mb-4">Get in Touch</h2>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 We're a full-stack software company based in Addis Ababa, Ethiopia. Whether you need a website, mobile app, or enterprise solution — we're here to help.
               </p>
@@ -84,9 +84,9 @@ export default function ContactPageClient() {
 
             <div className="space-y-4">
               {CONTACT_INFO.map(({ icon: Icon, label, value, href }) => (
-                <a key={label} href={href} className="flex items-start gap-4 p-4 rounded-2xl bg-muted/50 hover:bg-muted transition-colors group">
-                  <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/50 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-200 dark:group-hover:bg-blue-900/50 transition-colors">
-                    <Icon className="w-4.5 h-4.5 text-blue-600 dark:text-blue-400" />
+                <a key={label} href={href} className="flex items-start gap-3.5 p-4 rounded-xl border border-border hover:border-primary transition-colors group">
+                  <div className="icon-box">
+                    <Icon className="w-4 h-4" />
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{label}</p>
@@ -106,7 +106,7 @@ export default function ContactPageClient() {
                   { label: "Instagram", href: "https://instagram.com/syntax.software.solution" },
                 ].map((s) => (
                   <a key={s.label} href={s.href} target="_blank" rel="noreferrer"
-                    className="px-4 py-2 rounded-xl border border-border text-xs font-medium text-muted-foreground hover:text-foreground hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
+                    className="px-4 py-2 rounded-xl border border-border text-xs font-medium text-muted-foreground hover:text-foreground hover:border-primary transition-colors">
                     {s.label}
                   </a>
                 ))}
@@ -117,19 +117,19 @@ export default function ContactPageClient() {
           {/* Form */}
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 }} className="lg:col-span-3">
             {submitted ? (
-              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="h-full flex flex-col items-center justify-center text-center p-10 rounded-3xl bg-muted/50 border border-border">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/50 flex items-center justify-center mb-4">
-                  <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
+              <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="h-full flex flex-col items-center justify-center text-center p-10 rounded-xl border border-border bg-muted/50">
+                <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-950/50 flex items-center justify-center mb-4">
+                  <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
                 </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">Message Sent!</h3>
+                <h3 className="text-lg font-semibold text-foreground mb-1.5">Message sent!</h3>
                 <p className="text-muted-foreground text-sm mb-6">We've received your message and will reply within 24 hours.</p>
                 <Button onClick={() => setSubmitted(false)} variant="outline" className="gap-2">
                   <MessageSquare className="w-4 h-4" /> Send Another Message
                 </Button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="p-8 rounded-3xl bg-card border border-border shadow-sm space-y-5">
-                <h2 className="text-lg font-bold text-foreground mb-2">Send a Message</h2>
+              <form onSubmit={handleSubmit(onSubmit)} className="p-6 sm:p-7 rounded-xl border border-border bg-card shadow-sm space-y-5">
+                <h2 className="text-base font-semibold text-foreground">Send a message</h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
@@ -162,7 +162,7 @@ export default function ContactPageClient() {
                   {errors.message && <p className="text-xs text-red-500">{errors.message.message}</p>}
                 </div>
 
-                <Button type="submit" disabled={isSubmitting} size="lg" className="w-full gap-2 bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/25">
+                <Button type="submit" disabled={isSubmitting} size="lg" className="w-full gap-2 bg-primary hover:bg-primary-hover shadow-md shadow-blue-500/25">
                   {isSubmitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</> : <><Send className="w-4 h-4" /> Send Message</>}
                 </Button>
                 <p className="text-xs text-center text-muted-foreground">We typically respond within 24 hours on business days.</p>
