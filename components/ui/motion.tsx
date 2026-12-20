@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, AnimatePresence, HTMLMotionProps } from 'framer-motion';
+import { motion, AnimatePresence, HTMLMotionProps, useScroll, useTransform, useSpring } from 'framer-motion';
+import { useRef, useState } from 'react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -229,6 +230,105 @@ export function MagneticButton({ children, className }: MagneticButtonProps) {
     >
       {children}
     </motion.div>
+  );
+}
+
+// ─── Premium scroll effects ────────────────────────────────
+
+/**
+ * Scroll-linked vertical parallax. Wrap any element; it drifts
+ * `distance` px against scroll direction while inside the viewport.
+ */
+export function Parallax({
+  children,
+  distance = 60,
+  className,
+}: {
+  children: React.ReactNode;
+  distance?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
+  const smoothY = useSpring(y, { stiffness: 60, damping: 20 });
+  return (
+    <motion.div ref={ref} style={{ y: smoothY }} className={className}>
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Cinematic image reveal: scales up from `from` and wipes in via
+ * clip-path the first time it enters the viewport.
+ */
+export function RevealImage({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      initial={{ clipPath: 'inset(8% 8% 8% 8% round 16px)', scale: 0.94, opacity: 0 }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', scale: 1, opacity: 1 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Giant scrolling text band. `items` are joined with a separator glyph.
+ */
+export function MarqueeText({
+  items,
+  className = '',
+  itemClassName = '',
+  duration = 40,
+  outline = false,
+}: {
+  items: string[];
+  className?: string;
+  itemClassName?: string;
+  duration?: number;
+  outline?: boolean;
+}) {
+  const row = [...items, ...items];
+  return (
+    <div className={cn('relative overflow-hidden mask-fade-x', className)}>
+      <div
+        className="flex w-max items-center gap-8 whitespace-nowrap animate-marquee"
+        style={{ animationDuration: `${duration}s` }}
+      >
+        {row.map((item, i) => (
+          <span key={i} className="flex items-center gap-8">
+            <span
+              className={cn(
+                'text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight uppercase',
+                outline ? 'text-stroke' : 'text-foreground/90',
+                itemClassName
+              )}
+            >
+              {item}
+            </span>
+            <span className={cn('text-2xl sm:text-4xl', outline ? 'text-primary/50' : 'text-primary/60')}>
+              ✦
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
