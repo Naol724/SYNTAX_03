@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/providers";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
@@ -116,9 +117,23 @@ export const metadata: Metadata = {
 
 
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <OrganizationStructuredData
           name="Syntax Software Solutions"
