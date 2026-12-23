@@ -36,6 +36,8 @@ const benefits = [
   { icon: Compass, title: "Product thinking", desc: "We plan, not just code" },
 ];
 
+const FALLBACK_IMAGES = ["/images/hero-workspace.jpg", "/images/office-team.jpg"];
+
 const CATEGORY_ICONS: Record<string, typeof Globe> = {
   Healthcare: Globe,
   Corporate: Building2,
@@ -68,17 +70,12 @@ export default function Home() {
     <>
       {/* ─── Hero ─────────────────────────────────────────────── */}
       <section className="relative overflow-hidden">
-        {/* Full-bleed background image — fixed position, subtle load zoom */}
-        <div className="absolute inset-0 -z-10">
-          <motion.div
-            initial={{ scale: 1.08 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: "url(/images/hero-workspace.jpg)", filter: "brightness(0.68) saturate(1.1) contrast(1.02)" }}
-          />
-        </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950/60 via-gray-950/45 to-white dark:to-gray-950" />
+        {/* Fixed background image — stays put while hero content scrolls */}
+        <div
+          className="absolute inset-0 -z-10 bg-fixed bg-cover bg-center"
+          style={{ backgroundImage: "url(/images/hero-workspace.jpg)" }}
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950/65 via-gray-950/50 to-white dark:to-gray-950" />
 
         <div className="container-page flex min-h-[calc(100svh-3.5rem)] flex-col justify-center py-16 sm:py-20">
           <div className="max-w-3xl">
@@ -231,9 +228,18 @@ export default function Home() {
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         ) : (
-                          <div className="flex h-full items-center justify-center">
-                            <Icon className="w-9 h-9 text-primary/50 group-hover:scale-105 transition-transform duration-300" />
-                          </div>
+                          <>
+                            <Image
+                              src={FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]}
+                              alt={project.title}
+                              fill
+                              className="object-cover opacity-90"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 to-transparent" />
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <Icon className="w-9 h-9 text-white/90" />
+                            </div>
+                          </>
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       </div>
