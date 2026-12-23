@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { ExternalLink, Layers, Globe, Gamepad2, Building2, Bot, Loader2 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
+import { ProjectVisual } from "@/components/ui/project-visual";
 import { ContactCTA } from "@/components/ui/cta";
 import { usePublicList } from "@/lib/use-public-content";
 
@@ -23,8 +24,6 @@ type ApiProject = {
   active?: boolean;
   order?: number;
 };
-
-const FALLBACK_IMAGES = ["/images/hero-workspace.jpg", "/images/office-team.jpg"];
 
 const CATEGORY_ICONS: Record<string, typeof Globe> = {
   Healthcare: Globe,
@@ -151,16 +150,7 @@ export default function Projects() {
                               className="object-cover transition-transform duration-500 group-hover:scale-105"
                             />
                           ) : (
-                            <>
-                              <Image
-                                src={FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]}
-                                alt={project.name}
-                                fill
-                                className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-                              />
-                              <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 to-transparent" />
-                              <Icon className="absolute bottom-2.5 right-2.5 w-5 h-5 text-white/90" />
-                            </>
+                            <ProjectVisual icon={Icon} seed={i} />
                           )}
                         </div>
                         <div className="flex flex-col flex-1 p-5">
