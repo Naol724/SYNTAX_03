@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Dev and production builds share nothing — prevents .next corruption
+  // when `next dev` and `next build` run at the same time.
+  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
 
   images: {
     remotePatterns: [
