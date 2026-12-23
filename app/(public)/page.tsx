@@ -12,6 +12,7 @@ import { TestimonialCarousel } from "@/components/ui/testimonials";
 import { FAQSection } from "@/components/ui/faq";
 import { ContactCTA } from "@/components/ui/cta";
 import { SectionHeader } from "@/components/ui/section-header";
+import { ProjectVisual } from "@/components/ui/project-visual";
 import { MarqueeText, cn } from "@/components/ui/motion";
 import { usePublicList } from "@/lib/use-public-content";
 
@@ -35,8 +36,6 @@ const benefits = [
   { icon: Users, title: "Full support", desc: "We stay after launch" },
   { icon: Compass, title: "Product thinking", desc: "We plan, not just code" },
 ];
-
-const FALLBACK_IMAGES = ["/images/hero-workspace.jpg", "/images/office-team.jpg"];
 
 const CATEGORY_ICONS: Record<string, typeof Globe> = {
   Healthcare: Globe,
@@ -228,18 +227,7 @@ export default function Home() {
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         ) : (
-                          <>
-                            <Image
-                              src={FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]}
-                              alt={project.title}
-                              fill
-                              className="object-cover opacity-90"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 to-transparent" />
-                            <div className="absolute inset-0 flex items-center justify-center">
-                              <Icon className="w-9 h-9 text-white/90" />
-                            </div>
-                          </>
+                          <ProjectVisual icon={Icon} seed={i} />
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       </div>
