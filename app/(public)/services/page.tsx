@@ -105,7 +105,11 @@ export default function Services() {
       {/* ─── Hero ─────────────────────────────────────────────── */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-blue-950 via-blue-900 to-gray-950" />
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: "url(/images/office-team.jpg)", filter: "brightness(0.4)" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-blue-950/80 via-blue-900/70 to-gray-950" />
           <div className="absolute inset-0 dot-grid opacity-40 [mask-image:radial-gradient(ellipse_70%_80%_at_50%_100%,black,transparent)]" />
           <div className="absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-primary/25 blur-3xl" />
         </div>
