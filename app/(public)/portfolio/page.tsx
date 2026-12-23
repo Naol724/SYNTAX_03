@@ -4,11 +4,13 @@ import { useEffect, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, Github, Loader2, Eye, ImageIcon } from "lucide-react";
+import { ExternalLink, Github, Loader2, Eye } from "lucide-react";
 import { RevealImage } from "@/components/ui/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import api from "@/lib/api";
+
+const FALLBACK_IMAGES = ["/images/hero-workspace.jpg", "/images/office-team.jpg"];
 
 interface Portfolio {
   portfolio_id: string;
@@ -94,9 +96,15 @@ export default function PortfolioPage() {
                   {p.image_url ? (
                     <Image src={p.image_url} alt={p.project_name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950 dark:to-indigo-950 flex items-center justify-center">
-                      <ImageIcon className="w-8 h-8 text-primary/40" />
-                    </div>
+                    <>
+                      <Image
+                        src={FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]}
+                        alt={p.project_name}
+                        fill
+                        className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 to-transparent" />
+                    </>
                   )}
                   {p.is_featured && <div className="absolute top-3 left-3"><Badge className="bg-primary text-white text-[10px]">Featured</Badge></div>}
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
