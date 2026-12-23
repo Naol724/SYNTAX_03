@@ -24,6 +24,8 @@ type ApiProject = {
   order?: number;
 };
 
+const FALLBACK_IMAGES = ["/images/hero-workspace.jpg", "/images/office-team.jpg"];
+
 const CATEGORY_ICONS: Record<string, typeof Globe> = {
   Healthcare: Globe,
   Corporate: Building2,
@@ -128,7 +130,7 @@ export default function Projects() {
           ) : (
             <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               <AnimatePresence mode="popLayout">
-                {filtered.map((project) => {
+                {filtered.map((project, i) => {
                   const Icon = project.icon;
                   return (
                     <motion.div
@@ -146,10 +148,19 @@ export default function Projects() {
                               src={project.thumbnail}
                               alt={project.name}
                               fill
-                              className="object-cover"
+                              className="object-cover transition-transform duration-500 group-hover:scale-105"
                             />
                           ) : (
-                            <Icon className="w-9 h-9 text-primary opacity-60" />
+                            <>
+                              <Image
+                                src={FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]}
+                                alt={project.name}
+                                fill
+                                className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 to-transparent" />
+                              <Icon className="absolute bottom-2.5 right-2.5 w-5 h-5 text-white/90" />
+                            </>
                           )}
                         </div>
                         <div className="flex flex-col flex-1 p-5">
