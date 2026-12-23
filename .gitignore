@@ -46,3 +46,6 @@ Thumbs.db
 
 # Local file database (admin CRUD fallback when Mongo unavailable)
 .data/
+
+# dev server build output (separate from production .next)
+.next-dev/
